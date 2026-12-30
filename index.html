@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ChatNXT — Smart AI assistant, SEBA & Indian state boards Class 1–12 textbooks hub, deep study notes, diagrams, creative studio, and PDF export founded by Abhigyan Bhuyan." />
+  <title>ChatNXT — Founder: Abhigyan Bhuyan</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a33;
+      --surface-2: #192447;
+      --text: #eef2ff;
+      --muted: #9aa7d1;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.11);
+      --badge-bg: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7ff;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-2: #0891b2;
+      --good: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover { opacity: 0.95; transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.good { background: var(--good); border: none; color: #fff; font-weight: 600; }
+    button.danger { background: var(--danger); border: none; color: #fff; font-weight: 600; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    header.topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent-2), #a855f7, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .founder-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .founder-badge {
+      background: var(--badge-bg);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .top-actions, .account-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .account-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      justify-content: space-between;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 12px;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tool-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .tools-list, .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-list {
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-sidebar-btn {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        display: none;
+      }
+      .sidebar.mobile-open {
+        display: flex;
+      }
+      .mobile-sidebar-btn {
+        display: inline-flex;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 460px;
+    }
+
+    .messages {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 550px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 92%;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--surface-2);
+    }
+
+    .msg-meta {
+      font-size: 0.74rem;
+      opacity: 0.78;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .composer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .composer-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .preview-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .stack { display: grid; gap: 10px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .small { font-size: 0.82rem; color: var(--muted); }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+      background: var(--good);
+    }
+    .status-dot.off { background: var(--warn); }
+
+    svg.diagram-svg {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    @media print {
+      header.topbar, .account-bar, .sidebar, .no-print, .composer-area { display: none !important; }
+      .workspace-layout { grid-template-columns: 1fr; }
+      body { background: #fff; color: #000; }
+      .card, .msg, .preview-box { border: 1px solid #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="row">
+        <button class="mobile-sidebar-btn no-print" onclick="toggleMobileSidebar()">☰ Sidebar</button>
+        <div>
+          <div class="row">
+            <span class="brand-title">ChatNXT</span>
+            <span id="founderBadge" class="founder-badge" style="display:none;">★ FOUNDER • Abhigyan Bhuyan</span>
+          </div>
+          <div class="founder-sub">Founder: Abhigyan Bhuyan • SEBA Major + All India Boards + All Classes Textbooks</div>
+        </div>
+      </div>
+
+      <div class="top-actions no-print">
+        <span class="small" title="Gemini API status">
+          <span id="apiDot" class="status-dot off"></span>
+          <span id="apiStatusText">No API Key</span>
+        </span>
+        <button onclick="openSettingsModal()">API & Settings</button>
+        <button onclick="exportToPDF()">Export PDF</button>
+        <button onclick="toggleTheme()">Theme</button>
+        <button onclick="lockScreen()">Lock Screen</button>
+      </div>
+    </header>
+
+    <div class="account-bar no-print">
+      <div id="accountSwitcher" class="row"></div>
+      <div id="activeAccountSummary" class="small"></div>
+    </div>
+
+    <div class="workspace-layout">
+      <!-- Dedicated Left Sidebar -->
+      <aside id="mainSidebar" class="sidebar no-print">
+        <div>
+          <button class="primary" style="width:100%;" onclick="startNewChat()">+ New Chat</button>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">
+            <span>AI Tools</span>
+          </div>
+          <div class="tools-list" id="aiToolsList">
+            <button class="tool-btn active" data-mode="chat" onclick="setWorkspaceMode('chat')">
+              <span>Best-Friend Chat</span>
+              <span>💬</span>
+            </button>
+            <button class="tool-btn" data-mode="education" onclick="setWorkspaceMode('education')">
+              <span>India & SEBA Textbooks</span>
+              <span>🎓</span>
+            </button>
+            <button class="tool-btn" data-mode="notes" onclick="setWorkspaceMode('notes')">
+              <span>Deep Notes (Force & Pressure)</span>
+              <span>📚</span>
+            </button>
+            <button class="tool-btn" data-mode="diagrams" onclick="setWorkspaceMode('diagrams')">
+              <span>Diagrams & Graphs</span>
+              <span>📊</span>
+            </button>
+            <button class="tool-btn" data-mode="studio" onclick="setWorkspaceMode('studio')">
+              <span>Photo / Poster / Video / Song</span>
+              <span>🎨</span>
+            </button>
+            <button class="tool-btn" data-mode="founder" onclick="setWorkspaceMode('founder')">
+              <span>Founder Review Panel</span>
+              <span>🛡️</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">
+            <span>History</span>
+            <button onclick="clearCurrentHistory()" style="padding:2px 7px;font-size:0.72rem;">Clear</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="stack">
+          <div class="sidebar-section-title">
+            <span>Reply Preferences</span>
+          </div>
+          <select id="replyDepthSelect" onchange="savePrefs()">
+            <option value="deep">Deep Research / Long Notes</option>
+            <option value="fast">Fast Reply</option>
+          </select>
+          <select id="languageSelect" onchange="savePrefs()">
+            <option value="Hinglish (Natural & Friendly)">Hinglish</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Assamese">Assamese</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Main Venue -->
+      <section class="card chat-box" id="workspaceArea"></section>
+    </div>
+  </div>
+
+  <!-- Registration / Approval Gate Modal -->
+  <div id="gateModal" class="gate-overlay" style="display:none;">
+    <div class="gate-card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="font-size:1.15rem;">ChatNXT Access & Registration</h2>
+        <span class="small">Founder: Abhigyan Bhuyan</span>
+      </div>
+      <p class="small">
+        Ek baar approve hone ke baad yeh account hamesha directly open hoga. Naya account banate waqt fresh registration aur approval (<code>CNXT-&lt;ID&gt;</code> ya Founder code) chahiye.
+      </p>
+
+      <div class="stack" id="regFormBox">
+        <label class="small">User Name</label>
+        <input id="regNameInput" placeholder="Apna naam likho (e.g., Rohan)" />
+        <label class="small">Role / Note</label>
+        <input id="regRoleInput" placeholder="Student / Friend / Explorer" />
+        <button class="primary" onclick="submitRegistration()">Create Pending Request & Get CNXT Code</button>
+      </div>
+
+      <div id="pendingBox" class="stack" style="display:none; background:var(--surface-2); padding:12px; border-radius:12px;">
+        <div class="small">Request ID: <strong id="pendingReqId"></strong></div>
+        <div class="small">Approval Code: <strong id="pendingCode"></strong></div>
+        <p class="small">Founder Review Panel se Accept karo, ya Founder Passcode daal kar approve/unlock karo:</p>
+        <input id="approveCodeInput" placeholder="Enter CNXT-... or Founder Passcode" />
+        <div class="row">
+          <button class="good" onclick="verifyApprovalInput()">Approve & Enter ChatNXT</button>
+          <button onclick="openFounderQuickUnlock()">Founder Passcode Unlock</button>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);" />
+
+      <div class="stack">
+        <label class="small">Direct Founder Access (Abhigyan Bhuyan)</label>
+        <div class="row">
+          <input id="founderCodeInput" type="password" placeholder="Founder Passcode" style="flex:1;" />
+          <button class="primary" onclick="founderLogin()">Enter as Founder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="gate-overlay" style="display:none;">
+    <div class="gate-card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="font-size:1.1rem;">ChatNXT Settings & Gemini API</h2>
+        <button onclick="closeSettingsModal()">Close</button>
+      </div>
+      <p class="small">
+        Real aur accurate answers ke liye apni Gemini API key yahan save karo (browser ke <code>localStorage</code> mein store hoti hai).
+      </p>
+      <label class="small">Gemini API Key</label>
+      <input id="apiKeyInput" type="password" placeholder="AIza..." />
+      <label class="small">Gemini Model</label>
+      <select id="modelSelect">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast & Smart)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning & Long Notes)</option>
+      </select>
+      <div class="row">
+        <button class="primary" onclick="saveApiSettings()">Save API Settings</button>
+        <button onclick="testApiConnection()">Test Connection</button>
+      </div>
+      <div id="apiTestResult" class="small"></div>
+    </div>
+  </div>
+
+  <script>
+    const FOUNDER_NAME = "Abhigyan Bhuyan";
+    const FOUNDER_PASSCODE = "Abhi@2026";
+    const STORAGE_KEY = "chatnxt_v2_state";
+
+    function createDefaultState() {
+      const founderId = "acc_founder_abhigyan";
+      return {
+        theme: "dark",
+        depth: "deep",
+        language: "Hinglish (Natural & Friendly)",
+        workspaceMode: "chat",
+        eduBoard: "SEBA (Assam State Board - Major)",
+        eduClass: "Class 8",
+        eduSubject: "Science / General Science",
+        eduFocus: "Full Textbook Chapter Notes + Definitions + Formulas + Q&A",
+        apiKey: "",
+        model: "gemini-2.5-flash",
+        activeAccountId: founderId,
+        locked: false,
+        accounts: [
+          {
+            id: founderId,
+            name: FOUNDER_NAME,
+            role: "Founder",
+            isFounder: true,
+            approved: true,
+            requestId: "REQ-FOUNDER",
+            approvalCode: "CNXT-FOUNDER",
+            messages: [
+              {
+                role: "ai",
+                sender: "ChatNXT",
+                time: nowTime(),
+                text: "Hey Abhigyan! Left sidebar mein + New Chat, History, aur saare AI Tools (India & SEBA Textbooks, Deep Notes, Diagrams, Studio, Founder Panel) ready hain. Batao aaj kya shuru karein?"
+              }
+            ]
+          }
+        ],
+        pendingRequests: []
+      };
+    }
+
+    let state = loadState();
+    let isMuted = false;
+    let liveTalkActive = false;
+
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveAccount() {
+      return state.accounts.find(a => a.id === state.activeAccountId) || state.accounts[0];
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById("mainSidebar").classList.toggle("mobile-open");
+    }
+
+    function closeMobileSidebarIfNeeded() {
+      document.getElementById("mainSidebar").classList.remove("mobile-open");
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    }
+
+    function savePrefs() {
+      state.depth = document.getElementById("replyDepthSelect").value;
+      state.language = document.getElementById("languageSelect").value;
+      saveState();
+    }
+
+    function updateApiIndicator() {
+      const dot = document.getElementById("apiDot");
+      const txt = document.getElementById("apiStatusText");
+      if (state.apiKey && state.apiKey.trim().length > 10) {
+        dot.classList.remove("off");
+        txt.textContent = `API Ready (${state.model})`;
+      } else {
+        dot.classList.add("off");
+        txt.textContent = "No API Key";
+      }
+    }
+
+    function setWorkspaceMode(mode) {
+    
